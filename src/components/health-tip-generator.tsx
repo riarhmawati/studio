@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useFormStatus } from "react-dom";
+import { useActionState } from "react";
 import { generateHealthTipAction } from "@/app/actions";
 import { WORKOUT_DATA } from "@/lib/data";
 
@@ -39,7 +40,7 @@ function SubmitButton() {
 }
 
 export function HealthTipGenerator() {
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     generateHealthTipAction,
     initialState
   );
